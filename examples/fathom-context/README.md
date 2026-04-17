@@ -27,7 +27,7 @@ Compose that with `browser_history.py around` and you get a timeline of every pa
 Output:
 ```
 2026-04-17 15:04  https://acme.com/pricing
-2026-04-17 15:12  https://github.com/kivimedia/boards
+2026-04-17 15:12  https://github.com/acme/platform
 2026-04-17 15:23  https://linkedin.com/in/acme-ceo
 2026-04-17 15:41  https://fathom.video/home
 ```

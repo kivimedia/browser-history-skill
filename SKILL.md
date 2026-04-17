@@ -29,12 +29,14 @@ This skill is especially powerful when combined with meeting transcripts: if the
 All invocations run the Python script directly:
 
 ```bash
-python "C:/Users/raviv/.claude/skills/browser-history/browser_history.py" <command> [args]
+# macOS / Linux
+python ~/.claude/skills/browser-history/browser_history.py <command> [args]
+
+# Windows (PowerShell or Git Bash)
+python "$env:USERPROFILE/.claude/skills/browser-history/browser_history.py" <command> [args]
 ```
 
-On macOS/Linux, use forward slashes and `~/.claude/...`.
-
-### search — find visits matching a term
+### search - find visits matching a term
 
 ```bash
 # Find all visits mentioning "hidden forces"
@@ -44,7 +46,7 @@ python browser_history.py search "hidden forces"
 python browser_history.py search "hidden forces" --days 7 --browser firefox --json
 ```
 
-### around — visits near a specific time
+### around - visits near a specific time
 
 ```bash
 # What did I look at between 17:50 and 18:10 today?
@@ -54,26 +56,26 @@ python browser_history.py around "2026-04-16 18:00" --mins 10
 python browser_history.py around "2026-04-16 15:00" --mins 60 --browser all
 ```
 
-### recent — most recent N visits
+### recent - most recent N visits
 
 ```bash
 python browser_history.py recent 50
 python browser_history.py recent --browser edge
 ```
 
-### domain — all visits to a domain
+### domain - all visits to a domain
 
 ```bash
 python browser_history.py domain hiddenforces.io --days 30
 ```
 
-### since — visits since a time
+### since - visits since a time
 
 ```bash
 python browser_history.py since "2026-04-15 00:00"
 ```
 
-### profiles — list detected browsers and profiles
+### profiles - list detected browsers and profiles
 
 ```bash
 python browser_history.py profiles
@@ -86,7 +88,7 @@ python browser_history.py profiles
 | `--browser` | all commands | `all` | `chrome`, `edge`, `firefox`, or `all` |
 | `--limit` | all query commands | 200 (search/domain/since), 500 (around), 30 (recent) | Maximum rows returned |
 | `--json` | all query commands | off | Output as JSON instead of human format |
-| `--days N` | `search`, `domain` | — | Restrict to last N days |
+| `--days N` | `search`, `domain` | - | Restrict to last N days |
 | `--mins N` | `around` | 10 | Window size in minutes before/after anchor time |
 
 ## Output format
@@ -94,7 +96,7 @@ python browser_history.py profiles
 Default (human-readable):
 
 ```
-2026-04-16 17:42  [chr]  Hidden Forces Podcast — Demetri Kofinas
+2026-04-16 17:42  [chr]  Hidden Forces Podcast - Demetri Kofinas
   https://hiddenforces.io/episodes/
 ```
 
@@ -104,9 +106,9 @@ Default (human-readable):
 
 Browser history databases are SQLite files:
 
-- **Chrome**: `<UserData>/<Profile>/History` — schema: `urls(id, url, title, visit_count, last_visit_time)` where `last_visit_time` is microseconds since 1601-01-01 UTC (WebKit epoch).
+- **Chrome**: `<UserData>/<Profile>/History` - schema: `urls(id, url, title, visit_count, last_visit_time)` where `last_visit_time` is microseconds since 1601-01-01 UTC (WebKit epoch).
 - **Edge**: same schema as Chrome (Edge is Chromium-based).
-- **Firefox**: `<Profile>/places.sqlite` — schema: `moz_places + moz_historyvisits`, time in microseconds since 1970-01-01 UTC (PRTime).
+- **Firefox**: `<Profile>/places.sqlite` - schema: `moz_places + moz_historyvisits`, time in microseconds since 1970-01-01 UTC (PRTime).
 
 The script copies the target DB to a temporary directory before opening it read-only, so it works even while the browser is running (SQLite locks would otherwise prevent access).
 
@@ -133,6 +135,6 @@ Firefox profiles: all subdirectories of the Profiles root containing `places.sql
 ## Privacy & safety
 
 - **Read-only.** Opens DBs via `sqlite3.connect("file:...?mode=ro", uri=True)`.
-- Never modifies the original files — copies to `tempfile.TemporaryDirectory()`, which cleans up automatically.
+- Never modifies the original files - copies to `tempfile.TemporaryDirectory()`, which cleans up automatically.
 - No network calls. No telemetry. Results stay on the user's machine.
 - Does not access passwords, cookies, autofill, or any file other than the history DB.
